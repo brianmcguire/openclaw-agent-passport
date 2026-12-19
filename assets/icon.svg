@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 128 128">
+  <title>Agent Passport</title>
+  <path fill="#075e59" d="M30 4h64c13 0 24 11 24 24v72c0 13-11 24-24 24H30c-11 0-20-9-20-20V24C10 13 19 4 30 4Z"/>
+  <path fill="#063f41" d="M30 4v120c-11 0-20-9-20-20V24C10 13 19 4 30 4Z"/>
+  <path fill="#50ddbc" d="M26 4.4q2-.4 4-.4h2v120h-2q-2 0-4-.4Z"/>
+  <path fill="#ecfffa" d="M74 21c13 8 22 10 31 11v20c0 17-11 28-31 37-20-9-31-20-31-37V32c9-1 18-3 31-11Z"/>
+  <rect x="52" y="40" width="44" height="26" rx="13" fill="#063f41"/>
+  <g fill="#63f3cd">
+    <rect x="62" y="47" width="7" height="12" rx="3.5"/>
+    <rect x="79" y="47" width="7" height="12" rx="3.5"/>
+  </g>
+  <rect x="53" y="97" width="42" height="7" rx="3.5" fill="#f9c367"/>
+</svg>

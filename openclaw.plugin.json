@@ -1,0 +1,28 @@
+{
+  "id": "agent-passport",
+  "name": "Agent Passport",
+  "description": "Review agent owners, risk, data access and review dates using Gateway or OpenClaw Enterprise inventory.",
+  "version": "0.1.0",
+  "categories": ["security"],
+  "activation": {"onStartup": true},
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "enterprise": {
+        "type": "object",
+        "description": "Read inventory for a single OpenClaw Enterprise namespace instead of this Gateway.",
+        "additionalProperties": false,
+        "required": ["baseUrl", "namespaceId", "tokenEnv"],
+        "properties": {
+          "baseUrl": {"type": "string", "minLength": 1, "maxLength": 512, "description": "HTTPS control plane origin without a path or query."},
+          "namespaceId": {"type": "string", "pattern": "^ns_[0-9a-f-]{36}$", "description": "Namespace whose visible agents will be listed."},
+          "tokenEnv": {"type": "string", "pattern": "^AGENT_PASSPORT_OCC_[A-Z0-9_]{1,64}$", "description": "Name of a Gateway environment variable containing the OCC service API key."}
+        }
+      }
+    }
+  },
+  "contracts": {"gatewayMethodDispatch": ["authenticated-request"]},
+  "uiCapabilities": ["page", "navigation"],
+  "controlUi": {"entry": "dist/ui/control-ui.js", "styles": ["dist/ui/control-ui.css"]}
+}

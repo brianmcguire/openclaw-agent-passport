@@ -1,0 +1,61 @@
+{
+  "name": "@brianmcguire/openclaw-agent-passport",
+  "version": "0.1.0",
+  "description": "Review agent ownership, risk, data access and review dates in an OpenClaw dashboard with optional OpenClaw Enterprise inventory.",
+  "author": "Brian McGuire",
+  "license": "MIT",
+  "type": "module",
+  "files": [
+    "dist/index.js",
+    "dist/occ.js",
+    "dist/service.js",
+    "dist/store.js",
+    "dist/types.js",
+    "dist/ui",
+    "assets/icon.png",
+    "openclaw.plugin.json",
+    "README.md",
+    "docs",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && esbuild src/control-ui.ts --bundle --format=esm --target=es2022 --outdir=dist/ui --loader:.svg=dataurl",
+    "test": "node --test test/*.test.mjs",
+    "check": "npm run build && npm test"
+  },
+  "keywords": [
+    "openclaw",
+    "enterprise",
+    "governance",
+    "inventory",
+    "dashboard"
+  ],
+  "engines": {
+    "node": "^24.16.0 || >=26.1.0"
+  },
+  "peerDependencies": {
+    "openclaw": ">=2026.12.15"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.0",
+    "esbuild": "0.28.2",
+    "openclaw": "2026.12.15",
+    "typescript": "^5.9.0"
+  },
+  "openclaw": {
+    "extensions": [
+      "./dist/index.js"
+    ],
+    "compat": {
+      "pluginApi": ">=2026.12.15"
+    },
+    "build": {
+      "openclawVersion": "2026.12.15"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brianmcguire/openclaw-agent-passport.git"
+  }
+}
